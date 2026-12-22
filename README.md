@@ -54,7 +54,10 @@ Banco: **MongoDB `ong_campanhas`**, o mesmo bounded context da CampaignsAPI. A C
 dotnet test FIAP.Hackaton.ONG.DonationWorker.slnx
 ```
 
-São 21 testes: crédito, reentrega idempotente, rejeição por campanha cancelada ou inexistente, falha no broker propagada para a mensagem voltar à fila, validação de mensagens (JSON inválido, campos obrigatórios, routing key) e health do consumidor.
+- **21 testes unitários:** crédito, reentrega idempotente, rejeição por campanha cancelada ou inexistente, falha no broker propagada para a mensagem voltar à fila, validação de mensagens (JSON inválido, campos obrigatórios, routing key) e health do consumidor.
+- **6 testes de integração com MongoDB real** (Testcontainers, `Integration/`): 60 doações concorrentes somadas sem perda; a **mesma doação entregue 25 vezes em paralelo creditada uma única vez**; campanha cancelada não recebe crédito; campanha inexistente; janela de idempotência limitada a 500 ids; upsert idempotente do registro da doação. A campanha de teste é gravada no formato exato da CampaignsAPI, o que valida o contrato entre os dois serviços.
+
+Os testes de integração precisam de Docker. Na CI eles sempre rodam (e falham se o Docker não estiver disponível). Localmente, sem Docker, são marcados como ignorados em cerca de 15 s.
 
 ## Escalando
 

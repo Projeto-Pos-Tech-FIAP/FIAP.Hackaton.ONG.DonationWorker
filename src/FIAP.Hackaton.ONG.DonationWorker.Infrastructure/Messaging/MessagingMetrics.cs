@@ -22,4 +22,10 @@ public static class MessagingMetrics
             LabelNames = ["evento"],
             Buckets = Histogram.ExponentialBuckets(0.001, 2, 12)
         });
+
+    public static void Inicializar(string evento)
+    {
+        EventosPublicados.WithLabels(evento);
+        FalhasPublicacao.WithLabels(evento);
+    }
 }

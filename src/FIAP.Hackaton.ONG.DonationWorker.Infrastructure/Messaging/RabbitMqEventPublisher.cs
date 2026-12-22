@@ -29,6 +29,7 @@ public sealed class RabbitMqEventPublisher : IEventPublisher, IAsyncDisposable
     public async Task PublicarAsync(IntegrationEvent evento, string routingKey, CancellationToken cancellationToken)
     {
         var tipo = evento.GetType().Name;
+        MessagingMetrics.Inicializar(tipo);
         var corpo = MessageSerializer.Serializar(evento);
         var propriedades = new BasicProperties
         {
